@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YADURIX — Demo</title>
+<style>
+:root{--bg:#080a10;--panel:#121722;--line:#273143;--muted:#9aa6b8;--red:#ef3340;--blue:#2588ff;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#202b42 0,#080a10 48%);color:var(--white);font:15px system-ui,Arial}
+.wrap{max-width:980px;margin:auto;padding:22px}.brand{text-align:center;padding:22px 0}.logo{width:76px;height:76px;border:3px solid #eee;border-radius:50%;margin:auto;display:grid;place-items:center;background:#050608;box-shadow:0 0 0 3px var(--red);font-size:42px;font-weight:900;color:white;text-shadow:3px 2px var(--blue)}h1{letter-spacing:4px;margin:13px 0 3px;font-size:28px} .sub{color:var(--muted);font-size:13px}
+.card{background:rgba(18,23,34,.96);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 45px #0005;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.choice{padding:22px;border:1px solid var(--line);border-radius:14px;background:#0d121c;cursor:pointer;text-align:left;color:white}.choice:hover{border-color:var(--blue)}.choice b{display:block;font-size:18px;margin:8px 0}.icon{font-size:27px}
+label{display:block;color:#cbd4e2;font-size:13px;margin:13px 0 6px}input,select{width:100%;padding:13px;border:1px solid #344157;border-radius:10px;background:#090e17;color:white;font-size:15px}button{border:0;border-radius:10px;background:linear-gradient(90deg,var(--red),#bd2430);color:white;font-weight:700;padding:13px 17px;cursor:pointer;margin-top:16px;width:100%}button.secondary{background:#202b3c;border:1px solid #344157}button.blue{background:linear-gradient(90deg,#176fe0,var(--blue))}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}.pill{font-size:12px;padding:5px 9px;border-radius:99px;background:#173c2c;color:#75e0a5}.pill.warn{background:#47351a;color:#ffd27b}.hidden{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{width:auto;margin:0;background:#202b3c}.stat{background:#0c121d;padding:15px;border-radius:12px;border:1px solid var(--line)}.stat strong{font-size:25px;display:block}.notice{font-size:12px;color:#aab6c7;line-height:1.5}.photo{height:105px;border-radius:12px;background:linear-gradient(135deg,#283b58,#121a29);display:grid;place-items:center;font-size:30px}.foot{text-align:center;color:#778397;font-size:12px;padding:20px}
+</style></head>
+<body><main class="wrap">
+<div class="brand"><div class="logo">Y</div><h1>YADURIX</h1><div class="sub">PHOTO ACCESS • ADMIN CONTROL • DEMO BUILD</div></div>
+<section id="home" class="card"><h2>Welcome to YADURIX</h2><p class="muted">जारी रखने के लिए अपना पैनल चुनें।</p><div class="grid">
+<button class="choice" onclick="show('adminLogin')"><span class="icon">🛡️</span><b>Admin Panel</b><span class="muted">Admin ID + Password + Secret Key</span></button>
+<button class="choice" onclick="show('userLogin')"><span class="icon">👤</span><b>User Panel</b><span class="muted">Sign in / Create account</span></button>
+</div></section>
+<section id="adminLogin" class="card hidden"><h2>Admin Login</h2><label>Admin ID</label><input id="aid" value="admin"><label>Password</label><input id="apw" type="password" value="Yadu@2026"><label>Secret Key</label><input id="akey" value="YDX726" type="password"><button onclick="adminEnter()">Secure Admin Login</button><button class="secondary" onclick="show('home')">Back</button></section>
+<section id="userLogin" class="card hidden"><h2>User Login</h2><div class="tabs"><button onclick="userMode('login')">Login</button><button class="secondary" onclick="userMode('signup')">Create account</button></div><label>User ID</label><input id="uid" value="demo.user"><label>Password</label><input id="upw" type="password" value="User@123"><button class="blue" onclick="userEnter()">Continue</button><button class="secondary" onclick="show('home')">Back</button><p class="notice">डेमो में नया अकाउंट स्थानीय उदाहरण के रूप में बनाया जाता है।</p></section>
+<section id="adminDash" class="hidden">
+<div class="card"><div class="row"><div><h2>Admin Dashboard</h2><span class="muted">Welcome, Main Admin</span></div><span class="pill">ADMIN</span></div>
+<div class="grid"><div class="stat"><strong>03</strong><span class="muted">Demo users</span></div><div class="stat"><strong>02</strong><span class="muted">Logged in</span></div><div class="stat"><strong>01</strong><span class="muted">Pending approval</span></div></div>
+<h3>User Management</h3><div id="users">
+<div class="row"><div><b>Mohit</b><div class="muted">Level 2 • ₹99 • Last login 10:42 AM</div></div><button style="width:auto;margin:0" onclick="userDetail('Mohit')">⋮ Details</button></div>
+<div class="row"><div><b>Raja</b><div class="muted">Level 1 • Not logged in</div></div><button style="width:auto;margin:0" onclick="userDetail('Raja')">⋮ Details</button></div>
+<div class="row"><div><b>Lokesh</b><div class="muted">Level 3 • ₹199 • Last login Yesterday</div></div><button style="width:auto;margin:0" onclick="userDetail('Lokesh')">⋮ Details</button></div></div>
+<h3>Payment requests</h3><div class="row"><div><b>Demo User</b><div class="muted">₹99 • UTR: 123456789012</div></div><button style="width:auto;margin:0" onclick="alert('Demo: request approved')">Approve</button></div>
+<button class="secondary" onclick="show('home')">Log out</button></div>
+<div id="detail" class="card hidden"><h3 id="dname">User details</h3><p class="muted">यह डेमो यूजर प्रोफाइल है।</p><label>Access Level</label><select id="level"><option>Level 1</option><option selected>Level 2</option><option>Level 3</option><option>Level 4</option></select><label>Access duration</label><select><option>3 months</option><option>5 months</option><option>8 months</option><option>1 year</option><option>Custom</option></select><button onclick="alert('Demo: user access updated')">Save changes</button><button class="secondary" onclick="document.getElementById('detail').classList.add('hidden')">Close</button></div>
+</section>
+<section id="userDash" class="hidden"><div class="card"><div class="row"><div><h2>User Gallery</h2><span class="muted">Signed in as demo.user</span></div><span class="pill">LEVEL 2</span></div><h3>Your accessible folders</h3><div class="grid"><div class="stat"><div class="photo">📷</div><b>My Portraits</b><div class="muted">8 photos • Access approved</div></div><div class="stat"><div class="photo">💍</div><b>Event Gallery</b><div class="muted">12 photos • Access approved</div></div></div><h3>Premium gallery</h3><div class="row"><span>Premium Level 4</span><span class="pill warn">Locked</span></div><p class="notice">यह परीक्षण स्क्रीन है। वास्तविक फोटो/पेमेंट सर्वर से जुड़े नहीं हैं।</p><button class="secondary" onclick="show('home')">Log out</button></div></section>
+<div class="foot">YADURIX DEMO • Sample data only • Not a production payment or authentication system</div>
+</main>
+<script>
+function show(id){['home','adminLogin','userLogin','adminDash','userDash'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('detail').classList.add('hidden')}
+function adminEnter(){if(aid.value==='admin'&&apw.value==='Yadu@2026'&&akey.value==='YDX726')show('adminDash');else alert('गलत Admin ID, Password या Secret Key');}
+function userEnter(){if(uid.value==='demo.user'&&upw.value==='User@123')show('userDash');else alert('डेमो यूजर: demo.user / User@123 इस्तेमाल करें।');}
+function userMode(m){document.querySelector('#userLogin h2').textContent=m==='signup'?'Create User Account':'User Login'}
+function userDetail(n){document.getElementById('dname').textContent=n+' — Personal Dashboard';document.getElementById('detail').classList.remove('hidden')}
+</script></body></html>
